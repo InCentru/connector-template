@@ -118,7 +118,7 @@ A module installed with `--dev` is marked as not verified wherever incentru list
 [`.github/workflows/ci.yml`](.github/workflows/ci.yml) builds every directory with a
 `connector.json` with its `build.json`, then checks it, runs its fixtures and checks its generated
 README part. It keeps the built `connector.wasm` files as a workflow artifact. A second job builds
-the Go connector with TinyGo. `INCENTRU_REF` in the workflow names the incentru version whose tools
+each Go connector with TinyGo. `INCENTRU_REF` in the workflow names the incentru version whose tools
 it uses.
 
 ## Release

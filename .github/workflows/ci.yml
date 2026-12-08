@@ -46,28 +46,34 @@ jobs:
           path: '*/connector.wasm'
 
   tinygo:
-    # Builds the Go connector with TinyGo too, using .github/tinygo-build.json. It does nothing
-    # once the go directory is gone.
+    # Builds each Go connector (a directory with src/go.mod) with TinyGo too, using
+    # .github/tinygo-build.json. It does nothing when there is no Go connector or no such file.
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
       - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e  # v7.0.0
-        if: hashFiles('go/connector.json') != ''
+        if: hashFiles('*/src/go.mod') != '' && hashFiles('.github/tinygo-build.json') != ''
         with:
           go-version: 1.27.x
           cache: false
       - name: Install the incentru tools
-        if: hashFiles('go/connector.json') != ''
+        if: hashFiles('*/src/go.mod') != '' && hashFiles('.github/tinygo-build.json') != ''
         run: |
           go install "github.com/InCentru/incentru/cmd/incentru@$INCENTRU_REF"
           go install "github.com/InCentru/incentru/tools/integrations@$INCENTRU_REF"
       - name: Build with TinyGo, check and test
-        if: hashFiles('go/connector.json') != ''
+        if: hashFiles('*/src/go.mod') != '' && hashFiles('.github/tinygo-build.json') != ''
         run: |
-          dir="$RUNNER_TEMP/tinygo"
-          cp -r go "$dir"
-          cp .github/tinygo-build.json "$dir/build.json"
-          integrations build "$dir" -out "$dir/connector.wasm"
-          incentru connector check "$dir"
-          incentru connector test --require-coverage "$dir"
+          for gomod in */src/go.mod; do
+            src=$(dirname "$(dirname "$gomod")")
+            echo "::group::$src"
+            dir="$RUNNER_TEMP/tinygo/$src"
+            mkdir -p "$(dirname "$dir")"
+            cp -r "$src" "$dir"
+            cp .github/tinygo-build.json "$dir/build.json"
+            integrations build "$dir" -out "$dir/connector.wasm"
+            incentru connector check "$dir"
+            incentru connector test --require-coverage "$dir"
+            echo "::endgroup::"
+          done
