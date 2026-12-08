@@ -1,0 +1,11 @@
+{
+  "action": "create_ticket",
+  "input": {"subject": "New laptop for a starter", "requester_email": "mira.holt@example.org", "note": "Starts on Monday"},
+  "connection": {"base_url": "{{target}}"},
+  "secrets": {"api_key": "fixture-key"},
+  "responses": [
+    {"method": "POST", "path": "/tickets", "status": 201, "body":
+      {"id": 7, "subject": "New laptop for a starter", "status": "open", "requester_email": "mira.holt@example.org", "note": "Starts on Monday", "created": "2026-11-20T10:00:00Z"}}
+  ],
+  "expect": {"output": {"id": 7, "status": "open"}}
+}

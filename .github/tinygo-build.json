@@ -1,0 +1,6 @@
+{
+  "image": "tinygo/tinygo:0.45.0@sha256:55310a4043437608fe15e75b8dfbd4df2681664e9d563b38d3e9d60f138a1353",
+  "workdir": "src",
+  "env": {"GOFLAGS": "-buildvcs=false"},
+  "command": ["tinygo", "build", "-target=wasip1", "-buildmode=c-shared", "-no-debug", "-o", "/out/connector.wasm", "."]
+}

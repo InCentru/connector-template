@@ -1,0 +1,6 @@
+{
+  "system": "Example Helpdesk",
+  "fixtures": {
+    "api": "REST v1"
+  }
+}
