@@ -1,0 +1,11 @@
+{
+  "action": "get_article",
+  "input": {"article_id": 1},
+  "connection": {"base_url": "{{target}}"},
+  "secrets": {"api_key": "fixture-key"},
+  "responses": [
+    {"method": "GET", "path": "/articles/1", "body":
+      {"article_id": 1, "article_title": "Set an alternative email for two-factor sign-in", "article_text": "Open your profile and choose Security."}}
+  ],
+  "expect": {"output": {"article_id": 1}}
+}

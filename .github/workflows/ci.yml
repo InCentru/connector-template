@@ -1,0 +1,73 @@
+# Builds every connector in this repository with its build.json, checks it against the connector
+# contract, runs its fixtures and checks that the generated part of its README is up to date.
+# Every `uses:` is pinned to a full commit SHA; the trailing comment records the version.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  # The incentru commit or release whose tools build and test the connectors.
+  INCENTRU_REF: 3fad79bccd2744d17f80b91830176b1f0b9840bf
+
+jobs:
+  connectors:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e  # v7.0.0
+        with:
+          go-version: 1.27.x
+          cache: false
+      - name: Install the incentru tools
+        run: |
+          go install "github.com/InCentru/incentru/cmd/incentru@$INCENTRU_REF"
+          go install "github.com/InCentru/incentru/tools/integrations@$INCENTRU_REF"
+      - name: Build, check and test
+        run: |
+          for manifest in */connector.json; do
+            dir=$(dirname "$manifest")
+            echo "::group::$dir"
+            integrations build "$dir" -out "$dir/connector.wasm"
+            incentru connector check "$dir"
+            incentru connector test --require-coverage "$dir"
+            integrations readme -check "$dir"
+            echo "::endgroup::"
+          done
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: connectors
+          path: '*/connector.wasm'
+
+  tinygo:
+    # Builds the Go connector with TinyGo too, using .github/tinygo-build.json. It does nothing
+    # once the go directory is gone.
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e  # v7.0.0
+        if: hashFiles('go/connector.json') != ''
+        with:
+          go-version: 1.27.x
+          cache: false
+      - name: Install the incentru tools
+        if: hashFiles('go/connector.json') != ''
+        run: |
+          go install "github.com/InCentru/incentru/cmd/incentru@$INCENTRU_REF"
+          go install "github.com/InCentru/incentru/tools/integrations@$INCENTRU_REF"
+      - name: Build with TinyGo, check and test
+        if: hashFiles('go/connector.json') != ''
+        run: |
+          dir="$RUNNER_TEMP/tinygo"
+          cp -r go "$dir"
+          cp .github/tinygo-build.json "$dir/build.json"
+          integrations build "$dir" -out "$dir/connector.wasm"
+          incentru connector check "$dir"
+          incentru connector test --require-coverage "$dir"

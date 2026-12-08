@@ -1,0 +1,9 @@
+{
+  "op": "test",
+  "connection": {"base_url": "{{target}}"},
+  "secrets": {"api_key": "fixture-key"},
+  "responses": [
+    {"method": "GET", "path": "/", "body": {"name": "Example Helpdesk"}}
+  ],
+  "expect": {"output": {"ok": true, "name": "Example Helpdesk"}}
+}

@@ -1,0 +1,19 @@
+[package]
+name = "starter-helpdesk-rust"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+publish = false
+
+[lib]
+path = "lib.rs"
+crate-type = ["cdylib"]
+
+[dependencies]
+incentru = { git = "https://github.com/InCentru/incentru", rev = "3fad79bccd2744d17f80b91830176b1f0b9840bf" }
+serde_json = "1"
+
+[profile.release]
+opt-level = "s"
+lto = true
+strip = true

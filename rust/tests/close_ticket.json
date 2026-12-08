@@ -1,0 +1,11 @@
+{
+  "action": "close_ticket",
+  "input": {"id": 2, "note": "Access granted"},
+  "connection": {"base_url": "{{target}}"},
+  "secrets": {"api_key": "fixture-key"},
+  "responses": [
+    {"method": "PATCH", "path": "/tickets/2", "body":
+      {"id": 2, "subject": "Access to the sales dashboard", "status": "closed", "requester_email": "felix.novak@example.org", "note": "Access granted", "created": "2026-11-19T09:00:00Z"}}
+  ],
+  "expect": {"output": {"status": "closed"}}
+}
