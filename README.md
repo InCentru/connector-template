@@ -59,7 +59,7 @@ The reproducible build runs the image and command in `build.json`, with the dire
 read-only, and gives the same bytes on every machine. It needs Docker and Go:
 
 ```sh
-go install github.com/InCentru/incentru/tools/integrations@3fad79bccd2744d17f80b91830176b1f0b9840bf
+go install github.com/InCentru/incentru/tools/integrations@v0.3.0
 integrations build go -out go/connector.wasm
 ```
 
@@ -86,7 +86,7 @@ Install the `incentru` command (see its
 [README](https://github.com/InCentru/incentru#readme)), or build it from the same commit:
 
 ```sh
-go install github.com/InCentru/incentru/cmd/incentru@3fad79bccd2744d17f80b91830176b1f0b9840bf
+go install github.com/InCentru/incentru/cmd/incentru@v0.3.0
 ```
 
 Then, with `connector.wasm` built:

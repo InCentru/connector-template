@@ -5,7 +5,7 @@ version = 4
 [[package]]
 name = "incentru"
 version = "0.1.0"
-source = "git+https://github.com/InCentru/incentru?rev=3fad79bccd2744d17f80b91830176b1f0b9840bf#3fad79bccd2744d17f80b91830176b1f0b9840bf"
+source = "git+https://github.com/InCentru/incentru?tag=v0.3.0#c48a124b01ddc918dc06cfed22c965387971fbd1"
 dependencies = [
  "serde",
  "serde_json",
