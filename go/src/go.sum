@@ -1,2 +1,2 @@
-github.com/InCentru/incentru/sdk/go v0.0.0-20261208232139-3fad79bccd27 h1:LeGxqRqIRGaCPLpd+LRzjBxLDFvAEi2UcN0zs9sRZU4=
-github.com/InCentru/incentru/sdk/go v0.0.0-20261208232139-3fad79bccd27/go.mod h1:lfLZshOohalrK4DwzEw8YS5kbQQGyoeyBM2ue3BGlUA=
+github.com/InCentru/incentru/sdk/go v0.3.0 h1:Ky7RqOrSZql35smYpMANHtctVWTNOHJ1o+qBbpVdSQw=
+github.com/InCentru/incentru/sdk/go v0.3.0/go.mod h1:lfLZshOohalrK4DwzEw8YS5kbQQGyoeyBM2ue3BGlUA=
